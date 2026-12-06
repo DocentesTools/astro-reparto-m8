@@ -32,7 +32,7 @@ export default defineConfig({
 | Requirement | Version |
 | --- | --- |
 | `reparto-docente-m8` (backend) | **`2.0.0`** — the compatibility gate refuses an older contract |
-| `@mano8/astro-auth-m8` (peer) | **`^2.7.3`** — the release that tracks `astro-ui-m8` `1.5.4` and `fa-auth-m8` `2.2.5` (`^2.7.2` first admitted `@astrojs/react` 7 and Starlight 0.42); `2.4.0` is where the shared role hierarchy this package re-exports first appeared |
+| `@mano8/astro-auth-m8` (peer) | **`^2.7.4`** — the release that tracks `fa-auth-m8` `2.3.0` (`^2.7.3` tracked `astro-ui-m8` `1.5.4`; `^2.7.2` first admitted `@astrojs/react` 7 and Starlight 0.42); `2.4.0` is where the shared role hierarchy this package re-exports first appeared |
 | `@mano8/astro-ui-m8` (dependency) | `^1.5.4`, installed for you |
 
 `2.0.0` is a major release: the backend contract, the UI vocabulary (Classroom →

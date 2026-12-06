@@ -4,6 +4,49 @@ All notable changes to `@mano8/astro-reparto-m8` are documented here.
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-06
+
+**Patch.** Tracks `reparto-docente-m8` `2.2.3`, `@mano8/astro-ui-m8` `1.5.4`
+and `@mano8/astro-auth-m8` `2.7.3`, and clears the dependency advisories. The
+contract stays `reparto-docente-m8@2.0.0`, range `>=2.0.0 <3.0.0`.
+
+### Changed
+
+- **Tested service version `2.2.2` → `2.2.3`**
+  (`REPARTO_TESTED_SERVICE_VERSION`, `package.json` `testedServiceVersion`,
+  `REPOSITORY_CONTEXT.md`). `reparto-docente-m8` 2.2.3 moves dependencies
+  only (`fastapi-m8` 4.6.2, `auth-sdk-m8` 3.2.3, lock CVE fixes);
+  `CONTRACT_VERSION` stays `2.0.0`, so the MIN, MAX and contract constants
+  stay. 2.2.3 was published and read back from Docker Hub on 2026-12-06
+  (in-container `__version__` `2.2.3`).
+- **`@mano8/astro-ui-m8` `^1.5.3` → `^1.5.4` and `@mano8/astro-auth-m8`
+  `^2.7.2` → `^2.7.3`** (dependency; peer and dev dependency), the published
+  releases that clear their own advisories and move to the Node 26 baseline
+  (npm `latest` `1.5.4` and `2.7.3`, read back 2026-12-06). `README.md`
+  names both floors.
+
+### Security
+
+- **`npm audit` clean.** The lock carried 20 advisories (1 critical, 6 high),
+  so `npm audit --audit-level=high` failed. `npm audit fix` (no `--force`)
+  moves them inside the existing ranges, lock only: among others `astro`
+  7.4.14, `vite` 8.4.1, `undici` 8.14.1, `source-map-js` 1.3.0, and `vitest`
+  4.1.12 with `@vitest/coverage-v8` 4.1.12 (the pair pin each other exactly).
+
+### CI
+
+- **Node 26.14.0 (Active LTS) is the baseline.** `astro` 7.4.6 and later
+  (the advisory fix) require Node `>=22.23.4`, above the old `22.18.0`. The
+  Quality, Security and coverage jobs and the npm publish run on 26.14.0;
+  the test matrix is `22.23.4` (Astro's floor), `24.x` and `26.14.0`.
+- **jsdom tests on Node 25+.** Node 25+ defines a global `localStorage` /
+  `sessionStorage` whose getters return `undefined` without
+  `--localstorage-file`, and vitest's jsdom environment does not replace
+  names that already exist, so 22 jsdom tests failed on Node 26.
+  `tests/setup/web-storage.ts` (as in `astro-auth-m8`) points both names at
+  the jsdom window's storage in jsdom files only. The runtime guards
+  `typeof window`, so the package is unaffected.
+
 ## [2.3.2] - 2026-09-27
 
 **Patch.** Admits `@astrojs/react` 7 and Starlight 0.42 as peers, tracks

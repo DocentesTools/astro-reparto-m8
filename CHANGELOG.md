@@ -4,6 +4,24 @@ All notable changes to `@mano8/astro-reparto-m8` are documented here.
 
 ## [Unreleased]
 
+## [2.3.5] - 2026-12-07
+
+**Patch.** Tracks `reparto-docente-m8` `2.2.5` and `@mano8/astro-auth-m8`
+`2.7.5`. The contract stays `reparto-docente-m8@2.0.0`, range `>=2.0.0 <3.0.0`.
+
+### Changed
+
+- **Tested service version `2.2.4` → `2.2.5`**
+  (`REPARTO_TESTED_SERVICE_VERSION`, `package.json` `testedServiceVersion`,
+  `REPOSITORY_CONTEXT.md`). `reparto-docente-m8` 2.2.5 is the `fa-auth-m8`
+  2.4.0 cascade: only its compose stack and `__version__` move, and
+  `CONTRACT_VERSION` stays `2.0.0`, so the MIN, MAX and contract constants
+  stay. 2.2.5 was published and read back from Docker Hub on 2026-12-07
+  (in-container `__version__` `2.2.5`).
+- **`@mano8/astro-auth-m8` `^2.7.4` → `^2.7.5`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.4.0 (npm `latest` `2.7.5`,
+  read back 2026-12-07). README floor follows.
+
 ## [2.3.4] - 2026-12-06
 
 **Patch.** Tracks `reparto-docente-m8` `2.2.4` and `@mano8/astro-auth-m8`

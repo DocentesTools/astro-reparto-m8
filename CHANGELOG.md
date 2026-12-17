@@ -4,6 +4,42 @@ All notable changes to `@mano8/astro-reparto-m8` are documented here.
 
 ## [Unreleased]
 
+## [2.3.6] - 2026-12-17
+
+**Patch.** Tracks `reparto-docente-m8` `2.2.7` and `@mano8/astro-auth-m8`
+`2.8.0`. The contract stays `reparto-docente-m8@2.0.0`, range `>=2.0.0 <3.0.0`.
+
+### Changed
+
+- **Tested service version `2.2.5` → `2.2.7`**
+  (`REPARTO_TESTED_SERVICE_VERSION`, `package.json` `testedServiceVersion`,
+  `REPOSITORY_CONTEXT.md`). `reparto-docente-m8` 2.2.6 and 2.2.7 move only
+  dependencies and its compose stack (`fastapi-m8` 4.8.1, `auth-sdk-m8`
+  3.4.1, `fa-auth-m8` 2.5.1), and `CONTRACT_VERSION` stays `2.0.0`, so the
+  MIN, MAX and contract constants stay. 2.2.7 was published and read back
+  from Docker Hub on 2026-12-16 (in-image `__version__` `2.2.7`).
+- **`@mano8/astro-auth-m8` `^2.7.5` → `^2.8.0`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.5.2 and isolates
+  identities across sign-in, sign-out and other tabs (npm `latest` `2.8.0`,
+  read back 2026-12-17, provenance attached). README floor follows.
+
+### Security
+
+- **`css-what` `7.0.0` → `8.1.0`** through an npm `overrides` entry
+  (`"css-what": "^8.1.0"`). It closes
+  [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4),
+  [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942) and
+  [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+  (moderate: raw CSS delimiters re-emitted in selectors, and deeply nested
+  selectors exhausting the call stack), which reached the tree through
+  `astro` → `svgo` → `css-select`. `svgo` `4.1.0`, its latest release, still
+  asks for `^7.0.0`, so only an override reaches the fix. `8.x` exports the
+  same `parse`, `stringify`, `isTraversal` and types as `7.0.0`'s ESM build
+  and drops only the CommonJS build, which `svgo` and `css-select` never load.
+  `npm audit` now reports no vulnerability. The override shapes this
+  repository's own installs only: npm ignores a dependency's `overrides`, so
+  a host is unaffected.
+
 ## [2.3.5] - 2026-12-07
 
 **Patch.** Tracks `reparto-docente-m8` `2.2.5` and `@mano8/astro-auth-m8`
